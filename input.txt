@@ -1,0 +1,77 @@
+============================================================================================================================================ ERRORS ============================================================================================================================================
+_____________________________________________________________________________________________________________ ERROR at setup of TestJobProcessorRegistry.test_get_processor_status _____________________________________________________________________________________________________________
+
+registry_dependencies = {'batch_processor': <MagicMock id='123315048414672'>, 'composer': <MagicMock id='123315048624976'>, 'embedding_provider': <MagicMock id='123315048617248'>, 'job_manager': <MagicMock id='123315048655920'>, ...}
+
+    @pytest.fixture
+    def job_registry(registry_dependencies):
+        """Initialized job processor registry"""
+        registry = JobProcessorRegistry()
+>       registry.initialize_processors(**registry_dependencies)
+
+tests/conftest.py:175: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/document_analyzer/worker/job_processor_registry.py:109: in initialize_processors
+    self.register_processor('graphrag', graphrag_processor)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <src.document_analyzer.worker.job_processor_registry.JobProcessorRegistry object at 0x702785a88ce0>, processor_name = 'graphrag', processor = <src.document_analyzer.worker.job_processors.graphrag_processor.GraphRAGJobProcessor object at 0x702785a88ec0>
+
+    def register_processor(self, processor_name: str, processor: Any) -> None:
+        """Register a job processor."""
+        self.processors[processor_name] = processor
+    
+        # Map job types to processor
+>       for job_type in processor.get_supported_job_types():
+E       AttributeError: 'GraphRAGJobProcessor' object has no attribute 'get_supported_job_types'
+
+src/document_analyzer/worker/job_processor_registry.py:31: AttributeError
+-------------------------------------------------------------------------------------------------------------------------------------- Captured log setup --------------------------------------------------------------------------------------------------------------------------------------
+WARNING  document_analyzer.graphrag.service:service.py:36 GraphRAG library not available - service will operate in fallback mode
+=========================================================================================================================================== FAILURES ===========================================================================================================================================
+_____________________________________________________________________________________________________________________ TestJobProcessorRegistry.test_initialize_processors ______________________________________________________________________________________________________________________
+
+self = <tests.unit.test_job_processor_registry.TestJobProcessorRegistry object at 0x702785b5cb60>
+registry_dependencies = {'batch_processor': <MagicMock id='123315050051104'>, 'composer': <MagicMock id='123315050015744'>, 'embedding_provider': <MagicMock id='123315050008064'>, 'job_manager': <MagicMock id='123315049924368'>, ...}
+
+    def test_initialize_processors(self, registry_dependencies):
+        """Test full processor initialization."""
+        registry = JobProcessorRegistry()
+    
+        # Initialize processors
+>       registry.initialize_processors(**registry_dependencies)
+
+tests/unit/test_job_processor_registry.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/document_analyzer/worker/job_processor_registry.py:109: in initialize_processors
+    self.register_processor('graphrag', graphrag_processor)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <src.document_analyzer.worker.job_processor_registry.JobProcessorRegistry object at 0x702785c185f0>, processor_name = 'graphrag', processor = <src.document_analyzer.worker.job_processors.graphrag_processor.GraphRAGJobProcessor object at 0x702785c18770>
+
+    def register_processor(self, processor_name: str, processor: Any) -> None:
+        """Register a job processor."""
+        self.processors[processor_name] = processor
+    
+        # Map job types to processor
+>       for job_type in processor.get_supported_job_types():
+E       AttributeError: 'GraphRAGJobProcessor' object has no attribute 'get_supported_job_types'
+
+src/document_analyzer/worker/job_processor_registry.py:31: AttributeError
+-------------------------------------------------------------------------------------------------------------------------------------- Captured log call ---------------------------------------------------------------------------------------------------------------------------------------
+WARNING  document_analyzer.graphrag.service:service.py:36 GraphRAG library not available - service will operate in fallback mode
+======================================================================================================================================= warnings summary =======================================================================================================================================
+src/document_analyzer/core/config.py:173
+src/document_analyzer/core/config.py:173
+  /mnt/c/code/FileIntel/src/document_analyzer/core/config.py:173: PydanticDeprecatedSince20: The `parse_obj` method is deprecated; use `model_validate` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/
+    return Settings.parse_obj(config_data)
+
+.venv/lib/python3.12/site-packages/mobi/mobi_cover.py:4
+  /mnt/c/code/FileIntel/.venv/lib/python3.12/site-packages/mobi/mobi_cover.py:4: DeprecationWarning: 'imghdr' is deprecated and slated for removal in Python 3.13
+    import imghdr
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=================================================================================================================================== short test summary info ====================================================================================================================================
+FAILED tests/unit/test_job_processor_registry.py::TestJobProcessorRegistry::test_initialize_processors - AttributeError: 'GraphRAGJobProcessor' object has no attribute 'get_supported_job_types'
+ERROR tests/unit/test_job_processor_registry.py::TestJobProcessorRegistry::test_get_processor_status - AttributeError: 'GraphRAGJobProcessor' object has no attribute 'get_supported_job_types'
+======================================================================================================================= 1 failed, 6 passed, 3 warnings, 1 error in 7.49s =======================================================================================================================
